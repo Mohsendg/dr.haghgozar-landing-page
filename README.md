@@ -22,21 +22,37 @@ so the page cannot drift off brand. These files are copied from the parent
 
 ## Live
 
-The page is deployed twice from this same repo:
-
 | URL | Role |
 |---|---|
-| **https://dr-haghgozar-landing-page.dg1361.workers.dev/** | **primary, this is what the QR encodes** |
-| https://mohsendg.github.io/dr.haghgozar-landing-page/ | GitHub Pages mirror |
+| **https://mohsendg.github.io/dr.haghgozar-landing-page/** | **primary, this is what the QR encodes** |
+| https://dr-haghgozar-landing-page.dg1361.workers.dev/ | Cloudflare deployment, unreachable from Iran |
 
-Cloudflare is primary because it reports traffic, so the clinic can see how many
-people actually scan the card. GitHub Pages carries no analytics. Both serve
-identical content, so the mirror is a usable fallback if Cloudflare is ever down,
-but the printed QR points only at Cloudflare.
+### Read this before changing the URL
+
+Every patient of this clinic is inside Iran, so the only test that matters is
+whether the address opens on an Iranian phone with no VPN. Tested on exactly
+that:
+
+- `workers.dev` returns "this site can't be reached". It is filtered in Iran,
+  because the domain is widely used to build circumvention tools.
+- `github.io` opens normally.
+
+So the QR points at GitHub Pages even though Cloudflare would have given the
+clinic scan analytics. An address nobody can open has no analytics either.
+
+The same filtering applies to `pages.dev`, `vercel.app` and `netlify.app`. Do
+not repoint the QR at any free subdomain of those services.
+
+To get analytics back, buy a real domain and attach it to the Cloudflare Worker
+as a custom domain. Custom domains on Cloudflare are normally reachable from
+Iran even though `workers.dev` is not. Verify on an Iranian phone without VPN
+before regenerating the QR, then run `qr/make_qr.py` with the new URL. For
+total certainty, Iranian hosting with an `.ir` or `.com` domain is never
+filtered and is faster inside the country.
 
 ## The QR code
 
-In `qr/`, all encoding the Cloudflare URL:
+In `qr/`, all encoding the GitHub Pages URL:
 
 | File | Use |
 |---|---|

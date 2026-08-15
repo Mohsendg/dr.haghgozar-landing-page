@@ -8,9 +8,13 @@ against the ivory background.
 import pathlib
 import segno
 
-# Cloudflare Workers, not the GitHub Pages mirror: Cloudflare gives the clinic
-# scan analytics, which Pages does not. Both serve identical content.
-URL = "https://dr-haghgozar-landing-page.dg1361.workers.dev/"
+# GitHub Pages, NOT the Cloudflare workers.dev deployment. Every patient of this
+# clinic is inside Iran, and workers.dev is filtered there: tested on an Iranian
+# phone with no VPN it returns "this site can't be reached". github.io opens
+# normally on the same connection. Reachability beats the scan analytics that
+# Cloudflare would have given us. Do not point this at a free subdomain of
+# workers.dev / pages.dev / vercel.app / netlify.app, they are all filtered.
+URL = "https://mohsendg.github.io/dr.haghgozar-landing-page/"
 PETROL = "#0E4C4A"
 IVORY = "#FAF8F5"
 
