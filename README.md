@@ -22,13 +22,21 @@ so the page cannot drift off brand. These files are copied from the parent
 
 ## Live
 
-GitHub Pages is enabled on `main` at the repo root. The page is live at:
+The page is deployed twice from this same repo:
 
-**https://mohsendg.github.io/dr.haghgozar-landing-page/**
+| URL | Role |
+|---|---|
+| **https://dr-haghgozar-landing-page.dg1361.workers.dev/** | **primary, this is what the QR encodes** |
+| https://mohsendg.github.io/dr.haghgozar-landing-page/ | GitHub Pages mirror |
+
+Cloudflare is primary because it reports traffic, so the clinic can see how many
+people actually scan the card. GitHub Pages carries no analytics. Both serve
+identical content, so the mirror is a usable fallback if Cloudflare is ever down,
+but the printed QR points only at Cloudflare.
 
 ## The QR code
 
-In `qr/`, all encoding the live URL above:
+In `qr/`, all encoding the Cloudflare URL:
 
 | File | Use |
 |---|---|
@@ -38,7 +46,8 @@ In `qr/`, all encoding the live URL above:
 | `qr-drhaghgozar.png` | 1960px raster, for tools that cannot place an SVG |
 | `make_qr.py` | regenerates all four, run it if the URL changes |
 
-Every file was decoded back to the exact URL before being committed.
+Every file was decoded back to the exact URL before being committed, the vectors
+by rendering them first, so a wrong or stale link cannot reach print.
 
 **Print at 2.5cm or larger.** This is a version 6 symbol, 49 modules across, so
 the modules get small quickly. Tested against a decoder, it reads reliably down

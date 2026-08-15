@@ -8,12 +8,13 @@ against the ivory background.
 import pathlib
 import segno
 
-URL = "https://mohsendg.github.io/dr.haghgozar-landing-page/"
+# Cloudflare Workers, not the GitHub Pages mirror: Cloudflare gives the clinic
+# scan analytics, which Pages does not. Both serve identical content.
+URL = "https://dr-haghgozar-landing-page.dg1361.workers.dev/"
 PETROL = "#0E4C4A"
 IVORY = "#FAF8F5"
 
-out = pathlib.Path(__file__).parent / "qr_out"
-out.mkdir(exist_ok=True)
+out = pathlib.Path(__file__).parent
 
 qr = segno.make(URL, error="h")
 print(f"version: {qr.version}  error: {qr.error}  modules: {qr.symbol_size(1)[0]}")
