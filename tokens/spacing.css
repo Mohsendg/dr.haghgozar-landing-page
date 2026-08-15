@@ -1,0 +1,37 @@
+/* Spacing, Radius, Shadow, Layout — Clinic Design System
+ * 8px base. Sections breathe — whitespace IS the luxury. */
+
+:root {
+  /* ---- Spacing (8px base) ---- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-8:  48px;
+  --space-10: 64px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* ---- Radius ---- */
+  --radius-sm:   6px;   /* badge, input */
+  --radius-md:   12px;  /* card, button */
+  --radius-lg:   20px;  /* large card, modal */
+  --radius-pill: 999px; /* pill button, chip */
+
+  /* ---- Elevation (petrol-tinted, never pure grey) ---- */
+  --shadow-xs: 0 1px 2px rgba(6,48,46,.06);
+  --shadow-sm: 0 4px 12px rgba(6,48,46,.08);
+  --shadow-md: 0 12px 32px rgba(6,48,46,.10);
+  --shadow-lg: 0 24px 60px rgba(6,48,46,.14);
+
+  /* ---- Layout ---- */
+  --content-max: 1200px;
+  --gutter: var(--space-5);
+  --margin-mobile: var(--space-4);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1); /* @kind other */
+  --transition-base: 200ms var(--ease-out);
+}

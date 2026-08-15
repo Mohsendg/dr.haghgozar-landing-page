@@ -1,0 +1,11 @@
+/* Webfonts — Clinic Design System
+ * Latin: Fraunces (display), Inter (body), IBM Plex Mono (numeric/mono)
+ * Persian: Vazirmatn (body + display fallback)
+ *
+ * SUBSTITUTION NOTE: The brand spec calls for "Morabba" (Persian display) and
+ * "Estedad" (Persian body). Neither ships on Google Fonts, so both are mapped
+ * to Vazirmatn — the closest Google-hosted modern Persian family (clean, high
+ * legibility, full RTL). Replace with licensed Morabba/Estedad binaries when
+ * available (add @font-face rules here and update --font-display-fa). */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700&display=swap');

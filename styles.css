@@ -1,0 +1,8 @@
+/* Clinic Design System — Modern Clinical (FA/EN)
+ * Global entry point. Consumers link THIS file only.
+ * Keep this file as @import lines only. */
+
+@import "./tokens/fonts.css";
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";

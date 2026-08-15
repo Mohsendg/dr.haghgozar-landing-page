@@ -1,0 +1,44 @@
+/* Color — Clinic Design System (Modern Clinical)
+ * A deep petrol/teal carries trust + authority (avoids cliché clinic baby-blue);
+ * a warm copper adds human, quiet luxury on an ivory base. */
+
+:root {
+  /* ---- Brand: Petrol / Teal ---- */
+  --color-primary-900: #06302E; /* darkest — strong text, footer */
+  --color-primary-700: #0E4C4A; /* MAIN — buttons, links, headings */
+  --color-primary-500: #2A6F6B; /* hover, icons */
+  --color-primary-200: #A9C9C5; /* soft bg, border */
+  --color-primary-50:  #EAF3F1; /* tinted surface */
+
+  /* ---- Brand: Copper / Sand (decorative & special CTA only) ---- */
+  --color-accent-600: #B0824F; /* deep copper — emphasis, underline */
+  --color-accent-400: #C9A77C; /* luxe accent — details, overline */
+  --color-accent-100: #F1E6D7; /* warm badge bg */
+
+  /* ---- Neutrals ---- */
+  --color-ink:      #15201E; /* primary text */
+  --color-ink-soft: #46524F; /* secondary text */
+  --color-line:     #E2E0DA; /* borders, dividers */
+  --color-surface:  #FFFFFF; /* cards, surfaces */
+  --color-bg:       #FAF8F5; /* ivory page background */
+  --color-bg-alt:   #F2EFE9; /* alternating section */
+
+  /* ---- Semantic ---- */
+  --color-success: #2E7D5B; /* appointment booked */
+  --color-warning: #C08A2D; /* soft warning */
+  --color-danger:  #B23A3A; /* error / cancel */
+  --color-info:    #2A6F6B; /* informational */
+
+  /* ---- Semantic aliases (use these in components) ---- */
+  --text-strong:    var(--color-ink);
+  --text-body-color:var(--color-ink-soft);
+  --text-brand:     var(--color-primary-700);
+  --text-on-brand:  var(--color-surface);
+  --surface-page:   var(--color-bg);
+  --surface-card:   var(--color-surface);
+  --surface-tint:   var(--color-primary-50);
+  --surface-warm:   var(--color-accent-100);
+  --border-subtle:  var(--color-line);
+  --border-brand:   var(--color-primary-200);
+  --focus-ring:     var(--color-accent-400);
+}
