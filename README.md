@@ -20,14 +20,39 @@ so the page cannot drift off brand. These files are copied from the parent
 "Clinic Design System (Modern Clinical)" project; re-copy `styles.css` and
 `tokens/` if the system changes.
 
-## Deploying
+## Live
 
-GitHub Pages serves this repo as is. Settings, Pages, Deploy from branch `main`,
-folder `/ (root)`. The page will be live at
-`https://mohsendg.github.io/dr.haghgozar-landing-page/`.
+GitHub Pages is enabled on `main` at the repo root. The page is live at:
 
-Generate the QR only once the final URL is settled. A printed card cannot be
-edited afterwards, and a short, stable URL scans faster and from further away.
+**https://mohsendg.github.io/dr.haghgozar-landing-page/**
+
+## The QR code
+
+In `qr/`, all encoding the live URL above:
+
+| File | Use |
+|---|---|
+| `qr-drhaghgozar.svg` | print, vector, petrol on ivory |
+| `qr-drhaghgozar-black.svg` | print, vector, pure black on white, safest for cheap print runs |
+| `qr-drhaghgozar-transparent.svg` | placing over existing artwork |
+| `qr-drhaghgozar.png` | 1960px raster, for tools that cannot place an SVG |
+| `make_qr.py` | regenerates all four, run it if the URL changes |
+
+Every file was decoded back to the exact URL before being committed.
+
+**Print at 2.5cm or larger.** This is a version 6 symbol, 49 modules across, so
+the modules get small quickly. Tested against a decoder, it reads reliably down
+to about 150px and fails at 120px. The usual rule is that the printed width
+should be about a tenth of the intended scanning distance, so 3cm suits a card
+held at arm's length. Keep the empty margin around the code, it is part of the
+symbol, and do not stretch it out of square.
+
+Error correction is level H, 30% recoverable, so the code survives handling and
+can take a small centre logo later if wanted.
+
+A shorter URL would make this a lower version with chunkier, more forgiving
+modules. If the clinic buys a domain, regenerate with `make_qr.py` and the code
+gets easier to scan, not just tidier.
 
 ## Still open
 
