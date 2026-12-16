@@ -8,14 +8,13 @@
     · id="row-dey"     → Google Maps pin for the Dey Hospital clinic, then turn
                          that <div> back into an <a> like the Elahieh row
 
-  Confirmed by the clinic: both phone lines, the WhatsApp number, the Elahieh
+  Confirmed by the clinic: landlines 2621 1844 / 1845 (Dec 2026, from the doctor's own
+  end cards), both mobiles, the street address (No. 9, Floor 1, Unit 1), the WhatsApp number, the Elahieh
   Google Maps listing, and the two-location consultation schedule.
 
-  Removed as fabricated (all came from the design-system mock content, and all
-  are still present in ui_kits/clinic_website/lib.jsx):
-    · landline +98 21 2621 1845
+  Removed as fabricated (design-system mock content, still present in
+  ui_kits/clinic_website/lib.jsx):
     · opening hours "Sat to Thu, 09:00 to 18:00"
-    · street detail "Building 9, Unit 18"
 -->
 <html lang="en" dir="ltr">
 <head>
@@ -119,8 +118,8 @@
     transition: transform var(--transition-base), box-shadow var(--transition-base);
   }
   .qr-cta:active { transform: translateY(1px); box-shadow: var(--shadow-sm); }
-  .qr-cta--off { background: var(--color-line); color: var(--color-ink-soft); box-shadow: none; cursor: not-allowed; }
-  .qr-cta--off:active { transform: none; box-shadow: none; }
+  .qr-cta--off { cursor: default; } /* keeps the gold look, just not clickable */
+  .qr-cta--off:active { transform: none; box-shadow: var(--shadow-md); }
 
   /* ---------------- Contact rows ---------------- */
   .qr-list { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -275,7 +274,7 @@
       </picture>
     </div>
 
-    <h1 class="qr-head__name">Dr. E. HAGHGOZAR</h1>
+    <h1 class="qr-head__name">Dr. E. HAGH GOZAR</h1>
     <p class="qr-head__role">Double Board Certified Plastic Surgeon</p>
 
     <div class="qr-head__creds">
@@ -303,6 +302,30 @@
       <!-- Phone: one card, two full-width tap-to-call rows -->
       <div class="qr-call">
         <span class="qr-call__title">Call the clinic</span>
+        <a class="qr-row qr-call__row" href="tel:+982126211844">
+          <span class="qr-row__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          </span>
+          <span class="qr-row__body">
+            <span class="qr-row__label">Clinic landline 1</span>
+            <span class="qr-row__value qr-row__value--num">+98 21 2621 1844</span>
+          </span>
+          <svg class="qr-row__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+        <a class="qr-row qr-call__row" href="tel:+982126211845">
+          <span class="qr-row__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          </span>
+          <span class="qr-row__body">
+            <span class="qr-row__label">Clinic landline 2</span>
+            <span class="qr-row__value qr-row__value--num">+98 21 2621 1845</span>
+          </span>
+          <svg class="qr-row__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
         <a class="qr-row qr-call__row" href="tel:+989331272929">
           <span class="qr-row__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -310,7 +333,7 @@
           </svg>
           </span>
           <span class="qr-row__body">
-            <span class="qr-row__label">Line 1</span>
+            <span class="qr-row__label">Mobile 1</span>
             <span class="qr-row__value qr-row__value--num">+98 933 127 2929</span>
           </span>
           <svg class="qr-row__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -322,7 +345,7 @@
           </svg>
           </span>
           <span class="qr-row__body">
-            <span class="qr-row__label">Line 2</span>
+            <span class="qr-row__label">Mobile 2</span>
             <span class="qr-row__value qr-row__value--num">+98 999 127 8080</span>
           </span>
           <svg class="qr-row__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
@@ -396,7 +419,7 @@
       <svg class="qr-info__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
       </svg>
-      <span>Consultations are by appointment. Call either line to arrange a time.</span>
+      <span>Consultations are by appointment. Call any line to arrange a time.</span>
     </div>
 
     <span class="qr-overline">Clinic address</span>

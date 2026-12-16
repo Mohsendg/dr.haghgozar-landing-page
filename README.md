@@ -121,14 +121,12 @@ hospital.
 
 ## Mock data that must not come back
 
-Three details were invented when the design system was built from a spec that
+Some details were invented when the design system was built from a spec that
 carried no real clinic data. They are removed here, but all three are still live
 in the parent project's `ui_kits/clinic_website/lib.jsx` and will mislead
 patients if that site ships unchanged:
 
-- landline `+98 21 2621 1845`, not a real number
 - opening hours `Sat to Thu, 09:00 to 18:00`, contradicted by the real schedule
-- street detail `Building 9, Unit 18`, uncorroborated
 
 `Tehran · Elahieh` is kept because two independent sources agree on it: the
 clinic's own schedule graphic and the Google Maps pin.
